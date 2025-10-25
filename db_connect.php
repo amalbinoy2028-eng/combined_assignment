@@ -1,12 +1,11 @@
 <?php
-$servername = "localhost";
-$username = "root";  // default in XAMPP
-$password = "";      // leave empty if no MySQL password
-$database = "catering_db"; // change this to your actual DB name
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "catering_db";
 
-$conn = new mysqli($servername, $username, $password, $database);
-
+$conn = new mysqli($host, $user, $pass, $db);
 if ($conn->connect_error) {
-    die("Database connection failed: " . $conn->connect_error);
+    die("Connection failed: " . $conn->connect_error);
 }
 ?>

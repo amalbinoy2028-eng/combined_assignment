@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['loggedIn'])) {
-    header("Location: login.php");
+    header("Location: index.php");
     exit();
 }
 $username = $_SESSION['username'];
@@ -13,7 +13,6 @@ $username = $_SESSION['username'];
 <meta charset="UTF-8">
 <title>FABBIES CATERINGS</title>
 <style>
-/* GENERAL STYLES */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0; padding: 0;
@@ -218,18 +217,17 @@ function placeOrder(){
 
     if(!name || cart.length===0){ alert("Enter name and add items to cart"); return; }
 
-    let orderSummary = `Order Placed!\nCustomer: ${name}\nContact: ${contact}\nItems: ${cart.map(i=>i.name+" x"+i.qty).join(", ")}\nCustomization: ${custom}\nDelivery: ${date} at ${time}, ${location}\nNotes: ${notes}\nTotal: ₹${cart.reduce((s,it)=>s+it.price*it.qty,0)}`;
-    alert(orderSummary);
-
-    // Reset
-    cart=[]; renderCart();
-    document.getElementById("custName").value="";
-    document.getElementById("custContact").value="";
-    document.getElementById("custNotes").value="";
-    document.getElementById("foodCustom").value="";
-    document.getElementById("deliveryDate").value="";
-    document.getElementById("deliveryTime").value="";
-    document.getElementById("deliveryLocation").value="";
+    // Send data to place_order.php
+    fetch('place_order.php',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            name, contact, notes, custom, date, time, location, cart
+        })
+    })
+    .then(res=>res.text())
+    .then(data=>{ alert(data); cart=[]; renderCart(); })
+    .catch(err=>{ alert('Error: '+err); });
 }
 
 function logout(){
@@ -238,3 +236,4 @@ function logout(){
 </script>
 </body>
 </html>
+
